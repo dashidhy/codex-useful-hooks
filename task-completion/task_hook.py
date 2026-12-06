@@ -22,7 +22,7 @@ For each unfinished requirement, identify the next concrete action. If you can i
 
 If further progress requires the user's input, explain exactly what is blocked, why you need the user, and what decision, information, or access would unblock it. If an external condition prevents progress, identify that condition and what remains unverified.
 
-Once the requested outcome is complete, finish with the relevant verification results. Avoid repeating results the user has already received. Use the primary language of the conversation."""
+After this review and any further work, provide a self-contained final answer to the user's original request. Include the actual findings or deliverables, relevant evidence and links, verification results, and remaining limitations or blockers as appropriate to the task. The user may only see the final answer after this continuation. Carry forward substantive results from earlier assistant messages, correcting or updating them as needed, so this answer stands on its own. Deliver the requested result even when the review finds no further work. Use the primary language of the conversation."""
 
 
 def marker_root() -> Path:

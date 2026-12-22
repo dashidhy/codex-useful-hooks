@@ -20,12 +20,14 @@ This group asks the main agent to review work before ending the turn when the us
 1. On `UserPromptSubmit`, the script injects classification instructions and a turn-specific marking command through `additionalContext`. Submission creates no files. For a qualifying request, the agent explains in a progress update which intermediate result could look complete and what it would still need to deliver or verify. It then runs the marking command and carries out the work. Ordinary questions and routine steps toward a single clear result normally proceed without marking or a classification announcement.
 2. The marking command creates an empty file identified by session and turn. On the first stop for that marked turn, the handler consumes the marker and returns `decision: "block"` with the self-check instructions in `reason`.
 3. The agent compares what it delivered and verified against the user's requested outcome. For open requirements, it takes the next concrete action using the tools, information, and authorization available. If one part is blocked, it completes independent work and identifies the decision, access, or external change required for the rest.
-   After the review, the agent delivers a self-contained answer to the original request, including substantive results and relevant evidence. Some clients may show only the last final answer after a Stop continuation. The review prompt therefore asks the agent to carry forward earlier findings and incorporate corrections, including when the review finds no further work.
+   After the review and any follow-up work, the agent reports the outcome, supporting evidence and any remaining gaps in a visible progress message (`commentary`). If the original answer is complete, accurate and current, the agent leaves the final message empty. If the answer is missing or needs an update, the agent delivers the full revised answer, preserving all valid details.
 4. On the following stop, or on an unmarked turn, the handler allows the turn to end. The classification and self-check prompts live in [task_hook.py](task_hook.py) as `CLASSIFY` and `SELF_CHECK` respectively.
 
 ## Limitations
 
 The review depends on the main agent recognizing a qualifying request and successfully running the supplied command. Only the stop handler consumes the marker. An interrupted turn may leave its marker in the system temporary directory, but its session and turn identifiers prevent it from triggering another turn's review.
+
+The review still requires a model call. The model controls the message phase, and the client may collapse progress messages. Even a short acknowledgment sent as a final answer can replace the original answer in the turn summary.
 
 ## Verify
 
@@ -41,4 +43,4 @@ For a live check, ask Codex to check whether a particular file is writable. It s
 
 Then ask Codex to add a feature to an API, connect it to the UI, and verify the flow end to end. Its progress update should explain that a working API would still leave the UI connection and end-to-end check outstanding. Verify that it runs the marking command and receives the self-check once at the first stop. If work remains and the agent can act, inspect the tool calls and results to confirm that it continues the work.
 
-Also check a task that produces a detailed report before Stop. After the review, the last visible answer should still contain the requested findings, supporting evidence and links, verification, and any remaining limitations. A short confirmation that the review passed does not satisfy this check.
+Try a report with a table, an example, a source link and a caveat. In the working events after the hook, look for one review update that identifies a concrete check and its result. If nothing changed, verify that the original report remains visible with no second answer or acknowledgment. If the review corrects a value or completes a missing step, check that the full revised answer includes the correction and retains every unaffected detail.

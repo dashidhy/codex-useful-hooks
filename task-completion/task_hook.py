@@ -22,7 +22,11 @@ For each unfinished requirement, identify the next concrete action. If you can i
 
 If further progress requires the user's input, explain exactly what is blocked, why you need the user, and what decision, information, or access would unblock it. If an external condition prevents progress, identify that condition and what remains unverified.
 
-After this review and any further work, provide a self-contained final answer to the user's original request. Include the actual findings or deliverables, relevant evidence and links, verification results, and remaining limitations or blockers as appropriate to the task. The user may only see the final answer after this continuation. Carry forward substantive results from earlier assistant messages, correcting or updating them as needed, so this answer stands on its own. Deliver the requested result even when the review finds no further work. Use the primary language of the conversation."""
+After the review and any follow-up work, always send one user-visible progress update (commentary) in the conversation's primary language, even when nothing changed. State the review outcome and cite concrete evidence for it, such as what you verified against the user's requirements and what the checks showed. Mention any remaining gaps. Keep this review note in the progress update only.
+
+If the final answer you gave before this hook is accurate, complete, and still current, finish immediately after that progress update. Leave the final answer empty (zero characters). Do not repeat the answer, acknowledge completion, or output quotation marks.
+
+If the previous final answer is missing, incomplete, incorrect, or needs updating, deliver the entire corrected answer to the original request. Edit only the affected parts and preserve all still-valid details, examples, figures, tables, code, citations, links, verification results and caveats. The user may see only this revised answer. Follow the user's latest scope, language and format requirements."""
 
 
 def marker_root() -> Path:
